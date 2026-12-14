@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, Menu, X, Mail, MapPin, Heart, UserRound } from "lucide-react";
 
 export const NAV = [
   { to: "/about", label: "About GRUDE" },
@@ -14,19 +15,25 @@ export const NAV = [
 ] as const;
 
 export function Header() {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <Link to="/" className="font-display text-2xl font-bold text-primary">GRUDE</Link>
-        <nav className="hidden flex-wrap gap-4 text-sm lg:flex">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{n.label}</Link>
-          ))}
-        </nav>
-        <Link to="/login" className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground">Login</Link>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
+      <div className="site-container flex h-20 items-center justify-between gap-4">
+        <Link to="/" aria-label="GRUDE home" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-4">
+          <span className="text-[32px] font-extrabold tracking-[-0.07em] text-primary">GRUDE<span className="text-accent">.</span></span>
+          <span className="hidden max-w-40 border-l border-border pl-4 text-[10px] font-medium leading-relaxed uppercase tracking-[0.12em] text-muted-foreground sm:block">Awake. United.<br />Inclusive by nature.</span>
+        </Link>
+        <div className="flex shrink-0 items-center gap-5">
+          <Link to="/login" className="hidden items-center gap-2 text-xs font-medium text-muted-foreground transition hover:text-primary sm:flex"><UserRound size={14} /> Staff login</Link>
+          <Link to="/opportunities" className="button-primary hidden text-xs sm:inline-flex">Get involved <ArrowUpRight size={16} /></Link>
+          <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)} className="rounded-lg border border-border p-2.5 text-primary lg:hidden">{open ? <X size={22} /> : <Menu size={22} />}</button>
+        </div>
       </div>
-      <nav className="flex gap-4 overflow-x-auto px-4 pb-2 text-sm lg:hidden">
-        {NAV.map((n) => <Link key={n.to} to={n.to} className="shrink-0 text-foreground/80">{n.label}</Link>)}
+      <nav id="site-navigation" aria-label="Main navigation" className={`${open ? "block" : "hidden"} border-t border-border/70 lg:block`}>
+        <div className="site-container grid gap-1 py-3 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:py-0">
+          {NAV.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="nav-link" activeProps={{ className: "nav-link nav-link-active" }}>{n.label}</Link>)}
+          <div className="sm:hidden"><Link to="/login" onClick={() => setOpen(false)} className="nav-link">Staff login <ArrowUpRight size={14} /></Link></div>
+        </div>
       </nav>
     </header>
   );
@@ -34,32 +41,34 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
+    <footer className="mt-24 bg-primary text-primary-foreground">
+      <div className="site-container grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl font-bold">GRUDE</p>
-          <p className="mt-2 text-sm opacity-80">Génération Réveillée et Unie pour le Développement Inclusif — Generation Awake and United for Inclusive Development.</p>
+          <p className="text-4xl font-extrabold tracking-[-0.07em]">GRUDE<span className="text-accent">.</span></p>
+          <p className="mt-5 max-w-xs text-sm leading-7 opacity-70">Génération Réveillée et Unie pour le Développement Inclusif — Generation Awake and United for Inclusive Development.</p>
+          <p className="mt-6 flex items-center gap-2 text-xs font-medium"><Heart size={15} className="text-accent" /> A future where no one is left behind.</p>
         </div>
-        <div className="grid grid-cols-2 gap-2 text-sm">
-          {NAV.map((n) => <Link key={n.to} to={n.to} className="opacity-80 hover:opacity-100">{n.label}</Link>)}
-        </div>
-        <div className="text-sm opacity-80">
-          <p>grudeasbl@gmail.com</p><p>Bujumbura, Burundi</p>
-          <p className="mt-4">Privacy · Terms · Editorial policy · Accessibility · Safeguarding</p>
+        <div><h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] opacity-50">Explore GRUDE</h2><div className="grid grid-cols-2 gap-x-5 gap-y-3 text-xs">{NAV.map((n) => <Link key={n.to} to={n.to} className="w-fit opacity-75 transition hover:opacity-100 hover:underline underline-offset-4">{n.label}</Link>)}</div></div>
+        <div className="text-sm">
+          <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] opacity-50">Let's connect</h2>
+          <a href="mailto:grudeasbl@gmail.com" className="flex items-center gap-3 opacity-80 hover:opacity-100"><Mail size={16} /> grudeasbl@gmail.com</a>
+          <p className="mt-4 flex items-center gap-3 opacity-65"><MapPin size={16} /> Bujumbura, Burundi</p>
+          <Link to="/contact" className="mt-7 inline-flex items-center gap-2 border-b border-primary-foreground/30 pb-2 text-xs">Start a conversation <ArrowUpRight size={16} /></Link>
         </div>
       </div>
-      <p className="border-t border-primary-foreground/20 py-4 text-center text-xs opacity-70">© 2026 GRUDE asbl. All rights reserved.</p>
+      <div className="border-t border-primary-foreground/15"><div className="site-container flex flex-col gap-3 py-6 text-[10px] opacity-55 sm:flex-row sm:justify-between"><p>© 2026 GRUDE asbl. All rights reserved.</p><p>Privacy · Terms · Editorial policy · Accessibility · Safeguarding</p></div></div>
     </footer>
   );
 }
 
 export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
   return (
-    <section className="bg-secondary">
-      <div className="mx-auto max-w-7xl px-4 py-16">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
-        <h1 className="mt-2 max-w-3xl font-display text-4xl font-bold text-primary md:text-5xl">{title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{text}</p>
+    <section className="page-intro relative overflow-hidden border-b border-border bg-secondary">
+      <div className="site-container relative py-16 md:py-24">
+        <Link to="/" className="mb-10 inline-flex items-center gap-2 text-[11px] text-muted-foreground">Home <ArrowRight size={12} /> {eyebrow}</Link>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="mt-5 max-w-4xl font-display text-4xl font-medium leading-[1.1] tracking-[-0.035em] text-primary md:text-6xl">{title}</h1>
+        <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{text}</p>
       </div>
     </section>
   );
@@ -67,8 +76,8 @@ export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: str
 
 export function Section({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-14">
-      {title && <h2 className="mb-6 font-display text-3xl font-bold text-primary">{title}</h2>}
+    <section className="site-container pt-16 md:pt-20">
+      {title && <div className="mb-8 flex items-center gap-5"><h2 className="font-display text-3xl font-medium tracking-[-0.025em] text-primary md:text-4xl">{title}</h2><span className="h-px flex-1 bg-border" /></div>}
       {children}
     </section>
   );
@@ -77,11 +86,12 @@ export function Section({ title, children }: { title?: string; children: ReactNo
 export function Cards({ items }: { items: { title: string; text: string; meta?: string }[] }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((i) => (
-        <article key={i.title} className="rounded-xl border bg-card p-6 transition hover:shadow-lg">
-          {i.meta && <p className="text-xs font-semibold uppercase tracking-wider text-accent">{i.meta}</p>}
-          <h3 className="mt-1 text-lg font-semibold">{i.title}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">{i.text}</p>
+      {items.map((i, index) => (
+        <article key={i.title} className="editorial-card group rounded-xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg md:p-8">
+          <div className="mb-8 flex items-center justify-between"><span className="text-xs font-medium text-muted-foreground/65">{String(index + 1).padStart(2, "0")}</span><span className="h-2 w-2 rounded-full bg-accent/75" /></div>
+          {i.meta && <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent-strong">{i.meta}</p>}
+          <h3 className="font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-primary">{i.title}</h3>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">{i.text}</p>
         </article>
       ))}
     </div>

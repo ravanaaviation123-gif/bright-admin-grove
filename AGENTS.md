@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+
+## Project design
+- Use semantic color tokens and the shared editorial styles in `src/styles.css`; keep the public pages visually cohesive.
+- Use Fraunces for editorial headings and DM Sans for navigation, body text, and controls to maintain a clear type hierarchy.
+- Keep the shared page introductions, cards, and navigation in `src/components/site.tsx` so visual changes apply consistently across pages.
+- Store website media as CDN asset pointers in `src/assets/`, and describe generated imagery as illustrative rather than real organization photography.
