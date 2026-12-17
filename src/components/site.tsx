@@ -8,7 +8,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  UserRound,
   X,
 } from "lucide-react";
 
@@ -59,12 +58,6 @@ export function Header() {
           </span>
         </Link>
         <div className="flex shrink-0 items-center gap-5">
-          <Link
-            to="/login"
-            className="hidden items-center gap-2 text-xs font-medium text-muted-foreground transition hover:text-primary sm:flex"
-          >
-            <UserRound size={14} /> Staff login
-          </Link>
           <Link to="/opportunities" className="button-primary hidden text-xs sm:inline-flex">
             Get involved <ArrowUpRight size={16} />
           </Link>
@@ -96,11 +89,6 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <div className="sm:hidden">
-            <Link to="/login" onClick={() => setOpen(false)} className="nav-link">
-              Staff login <ArrowUpRight size={14} />
-            </Link>
-          </div>
         </div>
       </nav>
     </header>
