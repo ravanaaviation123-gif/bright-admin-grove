@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
+  useRouterState,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -83,13 +84,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "GRUDE — Generation Awake and United for Inclusive Development" },
-      { name: "description", content: "Youth-led nonprofit using media, cinema and training for inclusive development." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "GRUDE — Generation Awake and United for Inclusive Development" },
-      { property: "og:description", content: "Youth-led nonprofit using media, cinema and training for inclusive development." },
+      {
+        name: "description",
+        content: "Youth-led nonprofit using media, cinema and training for inclusive development.",
+      },
+      { name: "author", content: "GRUDE" },
+      {
+        property: "og:title",
+        content: "GRUDE — Generation Awake and United for Inclusive Development",
+      },
+      {
+        property: "og:description",
+        content: "Youth-led nonprofit using media, cinema and training for inclusive development.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -97,7 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -123,13 +135,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isWorkspace = useRouterState({
+    select: (state) => state.location.pathname === "/admin" || state.location.pathname === "/login",
+  });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Header />
-      <main><Outlet /></main>
-      <Footer />
+      {!isWorkspace && <Header />}
+      <main className={isWorkspace ? "workspace-main" : undefined}>
+        <Outlet />
+      </main>
+      {!isWorkspace && <Footer />}
     </QueryClientProvider>
   );
 }

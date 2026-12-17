@@ -6,6 +6,19 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://bright-admin-grove.lovable.app
 
+## Content publishing
+
+Authorized staff sign in at `/login` and manage content at `/admin`. The dashboard
+uses the existing Supabase roles: administrators can manage all editorial content,
+editors can manage newsroom stories, and contributors can save their own drafts.
+
+Publishing a story makes it available in the homepage newsroom feed and the GRUDE
+Media archive; each story has a public detail page. Published programs, films,
+opportunities, partner profiles, and multimedia items are also read from their
+Supabase tables and shown in their matching public sections. Drafts remain private.
+Public feeds refresh automatically; scheduled publishing and role administration
+are not configured in the current database schema.
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/148f0b74-20d7-4031-8103-4933b5d3badb).

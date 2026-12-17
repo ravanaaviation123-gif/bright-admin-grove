@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches published newsroom story URLs", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/story/example-story");
+
+    expect(matches.at(-1)?.routeId).toBe("/story/$slug");
+  });
 });
