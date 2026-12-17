@@ -37,3 +37,17 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to Netlify
+
+The production build uses Nitro's Netlify preset, which deploys the server-rendered
+TanStack Start app and its routes as Netlify functions. Netlify uses the build
+command and `dist` publish directory configured in `netlify.toml`.
+
+Set these variables in the Netlify site's environment settings:
+
+- `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the public browser bundle.
+- `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for server-side requests.
+
+Configure build-time variables for Builds and runtime variables for Functions.
+For local development, keep secrets in `.env`, which is not committed.
